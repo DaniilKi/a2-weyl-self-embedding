@@ -1,0 +1,13 @@
+Independent kernel audit of RankTwo.rankTwoCounterexample
+Checker: Nanoda v0.4.17, Windows x64. PE stack reserve increased to 256 MiB.
+Export: lake env leanexport RankTwo -- RankTwo.rankTwoCounterexample
+Export format 3.1.0, 868022729 bytes.
+Permitted axioms: propext, Quot.sound, Classical.choice. Unpermitted axioms are hard errors.
+Natural number and string literal extensions enabled.
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 23789 declarations with no errors

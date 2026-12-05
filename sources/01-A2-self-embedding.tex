@@ -1,0 +1,149 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.9in,top=0.78in,bottom=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A proper self-embedding of the second Weyl algebra},pdfauthor={Daniil Kiselev}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\dd}{\partial}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries A proper self-embedding of the second Weyl algebra\par}
+\medskip
+{\large Daniil Kiselev}
+\end{center}
+\begin{abstract}
+We construct two commuting Weyl pairs whose first position operator is a reducible polynomial. This gives a proper self-embedding of \(A_2(\C)\). Its image in the quotient division ring has index four on both sides and no proper intermediate division ring. The construction is defined over \(\Q\).
+\end{abstract}
+\section{Start with a coordinate that splits}
+In \(A_2(K)=K[x,q]\langle\dd_x,\dd_q\rangle\), the element \(x\) is irreducible. Indeed, give all four generators degree one. The associated graded ring is a polynomial ring, so degrees add in a product and an element of degree zero is scalar. Now put
+\[
+ y=2-3xq,\qquad r=xy.
+\]
+Both factors of \(r\) have positive degree. Thus \emph{any} endomorphism sending \(x\) to \(r\) fails to be onto: simplicity makes it injective, and an automorphism preserves irreducibility. The problem is to complete \(r\) to four polynomial operators with the Weyl relations.
+\begin{theorem}\label{main}
+For \(K=\Q\) or \(\C\), there is such an endomorphism \(\Phi\). If \(F=\Frac A_2(K)\) and \(J=\Phi(F)\), then \(F\) has dimension four over \(J\) on either side, and every intermediate division ring is \(J\) or \(F\).
+\end{theorem}
+Dixmier posed the endomorphism question in rank one \cite[Problem 11.1]{dix}. Long uses this same \(r\) for a rank-two Poisson map and obtains a fourth-Weyl-algebra endomorphism by a Hamiltonian lift \cite{long}. Here the completion takes place in the second Weyl algebra.
+
+\textit{Work first where \(r\ne0\).} The inverse formulas \(x=r/y,\ q=y(2-y)/(3r)\) make \(r,y\) rational coordinates. At fixed \(r\), write \(a=r^3,\ m=1/y\) and set
+\[
+ H=a\dd_y+b-am/2,\quad K_0=H+am/2,\quad Z=m(H^2-1).
+\]
+The polynomial \(b=b(y)\) will remove the poles on the two components of \(r=0\). For now the only rule is \([H,y]=a\), with \([U,V]=UV-VU\). Form
+\[
+ A=Z^2+24K_0,\quad B=ZA+12HZ+216y,\qquad
+ S=(A-24)/r^2,\quad T=B/(5184r).
+\]
+The two operators commute with \(r\). We will prove \([S,T]=1\), then correct differentiation in \(r\) to an operator \(D\) commuting with both. The assignment is
+\[
+ \Phi(x,q,\dd_x,\dd_q)=(r,T,D,S).
+\]
+Once these rational operators extend over \(r=0\), the factorization above finishes the algebra assertion. The division-ring assertion will come from a quartic rational function with a triple pole.
+\newpage
+\section{Complete the two pairs}
+Write \(d=[Z,-]\) and \(\{U,V\}=UV+VU\). The rule \([H,y]=a\) gives
+\[
+ dH=amZ,\quad dK_0=\tfrac a2\{m,Z\},\quad dy=a\{m,K_0\}=2amH.
+\]
+To compute a single bracket, temporarily replace \(24\) by \(t\). Take \(A_t=Z^2+tK_0\) and \(B_t=ZA_t+tHZ/2+3t^2y/8\). In \([A_t,B_t]\) the constant term vanishes. The linear coefficient is
+\[
+ -(dK_0)Z^2+\tfrac12\{Z,dH\}Z=0.
+\]
+For the quadratic coefficient put \(C=ZK_0+HZ/2=\tfrac34\{Z,K_0\}+\tfrac a8dm\). Commuting \(K_0\) through \(C\), using \([K_0,m]=-am^2\), gives
+\[
+ [K_0,C]=-\tfrac{3a}{8}\{\{m,Z\},K_0\}+\tfrac{3a^2}{16}[m^2,Z]
+         =-\tfrac38[Z^2,y].
+\]
+Here \(\{Z,\{m,K_0\}\}-\{\{m,Z\},K_0\}=[m,[K_0,Z]]\). Only the cubic term remains, namely \(3at^3/8\). At \(t=24\) this gives \([A,B]=5184r^3\), exactly the denominator in \([S,T]\).
+
+\textit{Differentiate in the other direction.} Put \(I(y)=\int_0^y b(s)\,ds\) and
+\[
+ E=5r\dd_r+9y\dd_y+(9yb-15I)/a,\qquad \nabla=[E-Z/a,-].
+\]
+The integral makes \([E,H]=6H\) since \((9yb-15I)'=9yb'-6b\). Thus \([E,Z]=3Z+12m\). Using the three brackets above gives
+\[
+ \nabla A=6A,\quad \nabla B=9B,\quad \nabla r=5r .
+\]
+For the middle identity, \(\nabla H=6H-mZ,\ \nabla y=9y-2mH\); the error in \(\nabla B-9B\) is \(12m(A-Z^2)+144Hm-432mH=0\).
+Consequently \(\nabla S=-4S+144/r^2,\ \nabla T=4T\). Since \([S,T]=1\), commutation with \(-4ST+144T/r^2\) cancels exactly this motion. Set
+\begin{equation}\label{D}
+ Q=E-Z/a-4ST+144T/r^2+4,\qquad D=(5r)^{-1}Q.
+\end{equation}
+Then \([D,r]=1\) and \([D,S]=[D,T]=0\). The scalar \(4\) fixes the symmetry of \(D\) on the next page.
+
+\textit{Choose the interpolation.} We need \(b(0)=1,\ b'(0)=0,\ b(2)=-5,\ b'(2)=-3/2,\ I(2)=-34/5\). The first four conditions fix a cubic; adding a multiple of \(y^2(y-2)^2\) sets its integral. Explicitly,
+\[
+ b=1-\tfrac{15}{4}y^2+\tfrac98y^3-\tfrac{99}{32}y^2(y-2)^2 .
+\]
+\newpage
+\section{Why the poles disappear}
+Put \(V=-3r\dd_y=3x^2\dd_x+(2-6xq)\dd_q\). In \(K[x,q][V]\), write coefficients on the left. Both \((x)\) and \((y)\) are preserved by \(V\), so we can reduce products modulo either component and its powers. At \(y=0\), \(K_0=b-r^2V/3\) and \(H\) are \(1+O(y^2)\). Hence \(Z=O(y),\ A-24=O(y^2),\ B=O(y)\). At \(x=0\), \(H,K_0=b+O(x^2)\) and \(Z=z+O(x^2)\), where \(z=(b^2-1)/y\). At \(y=2\) we have
+\[
+ (b,z)=(-5,12),\qquad (b',z')=(-3/2,3/2).
+\]
+Thus \(z^2+24b-24\) has a double zero and \(z(z^2+24b)+12bz+216y\) vanishes there. Since \(y-2=-3xq\), both \(S,T\) are polynomial.
+
+To bound the pole of \(D\), subtract \(D_0=\tfrac12(1+3xq)\dd_x-3q^2\dd_q\), for which \(D_0r=1\). Put \(P=D-D_0,\ f=9y-5rD_0y\). Substitution gives
+\begin{equation}\label{des}
+ 5r^4P=-r^2fV/3+9yb-15I-Z-4r^3ST+144rT+4r^3 .
+\end{equation}
+The right side vanishes on \(y=0\); on \(x=0\) its value is \(-90-15I(2)-12=0\). Thus any pole of \(P\) has order \(j\in\{1,2,3\}\).
+
+\textit{Its leading coefficient would be scalar.} At the generic point of either component, \(r\) is a local parameter. If \(P\) has pole order \(j\), the nonzero reduction of \(r^jP\) commutes with the reduced pair \(S,T\): indeed \([P,U]=-[D_0,U]\) is regular for \(U=S,T\), since \([D_0,V]=9qV/2\). The reduced ring consists of ordinary differential operators in one variable (\(q\) or \(x\)), with constant field \(K\). There \(T\) has order at most one: at \(x=0\) its residue is multiplication by the preceding expansion; at \(y=0\), writing \(H=1+y^2H_1\) gives \(Z/y\equiv2H_1\bmod y\), of order at most one. If \(T\) has order one, its centralizer is \(K[T]\): write an operator in powers of \(T\) with rational coefficients and commute with \(T\) to see that each coefficient is constant. Only scalars then commute with \(S\). If \(T\) is multiplication, \([S,T]=1\) forces \(T\) nonconstant and \(S\) of order one by the leading commutator. Interchange the pair.
+
+\textit{A scalar pole has the wrong symmetry.} Over \(\C\), let \(\lambda\) be a primitive sixth root of unity. Reverse products and send
+\[
+ (x,q,\dd_x,\dd_q)\longmapsto(\lambda x,\lambda^{-1}q,-\lambda^{-1}\dd_x,-\lambda\dd_q).
+\]
+This fixes \(y\), scales \(r\) by \(\lambda\), and sends \(V\) to \(-\lambda V\) (its divergence is zero). As \(\lambda^3=-1\), it fixes \(K_0,Z,A,B\): \(H\) goes to \(y^{-1}Hy\), and the error for \(B\) is \([A,Z]+12(dH+aZm)=0\). It sends \(E\) to \(-E-9\): the divergence of its vector part in \(dx\,dq\propto dr\,dy/r\) is \(9\). Hence \(Q\mapsto-Q-5\) by \(TS=ST-1\), and \(D\mapsto-\lambda^{-1}D\) by \([Q,r]=5r\). The image of \(D_0\) differs from \(-\lambda^{-1}D_0\) by multiplication by a polynomial (the divergence term). Hence a nonzero scalar leading term \(c/r^j\) must therefore satisfy \(\lambda^{-j}=-\lambda^{-1}\), or \(j\equiv4\bmod6\). This excludes all three possible poles. Only \(x,y\) occur in the denominators, so regularity on both gives polynomiality, also over \(\Q\).
+\newpage
+\section{Where four comes from}
+Forget \(D\) for a moment and work on the generic fibre, over \(k=K(r)\). Let \(L=k(y)(\dd_y)\) be the differential fraction division ring and \(W\) its division subring generated by \(k,A,B\). Give \(H,y\) weights \(2,3\). Since \([H,y]=a\) has weight zero, the leading symbols \(\eta,\xi\) of \(H,y\) are independent commuting variables. Normal ordering shows that symbols multiply, so they extend to fractions. The symbols of \(Z,A,B\) are respectively
+\[
+ v=\eta^2/\xi,\qquad p=v^2+24\eta,\qquad w=v^3+36v\eta+216\eta^2/v .
+\]
+Eliminate \(\eta\). The whole commutative calculation becomes one map of lines over \(k(p)\):
+\[
+ \boxed{\displaystyle w=\frac{-v^4+6pv^2+3p^2}{8v}.}
+\]
+Its degree is four; its pole at infinity has order three. Thus \(k(p,v)\) has degree four over \(k(p,w)\) and no intermediate field: a tower of two quadratic extensions cannot have ramification index three. Also \(k(p,v)=k(\xi,\eta)\), by the first two symbol formulas.
+
+\textit{The lower bound.} Every element of \(W^\times\) has symbol in \(k(p,w)\). Indeed \([A,B]=5184a\), so write it as a fraction of normal-ordered polynomials in \(A,B\); in each polynomial the top terms survive because \(p,w\) are independent. A relation over \(W\) among \(1,Z,Z^2,Z^3\) would give, in highest weight, a relation among \(1,v,v^2,v^3\). These powers are therefore independent on either side.
+
+\textit{The upper bound.} Use instead the four elements \(1,Z,H,U\), where \(U=HZ\), and call their right \(W\)-span \(M_0\). The following identities keep multiplication by \(H,y\) inside four dimensions:
+\begin{align*}
+ 216y&=B-ZA-12U, &72yZ&=A^2-ZB-12HA-288,\\
+ HU&=Z+yA-24yH-12a, &72yH&=12yA-HB+UA+12Z+72a .
+\end{align*}
+The first defines \(B\). For the second expand \(ZB\), using \(ZH=(H+am)Z,\ Zy=yZ+2amH,\ H^2=1+yZ\). The third is \(HU=(1+yZ)Z\); applying \(H\) to the first gives the fourth. Thus \(y,yZ,H^2,yH,HU\in M_0\), so \(HM_0\subseteq M_0\); then \(yU=H(yZ)-aZ\) gives \(yM_0\subseteq M_0\).
+
+A nonzero left multiplier preserving a finite-dimensional right space acts bijectively, so its inverse also preserves the space. Applied to \(M_0\), this shows that all of \(L\) preserves \(M_0\). Since \(1\in M_0\), we get \(L=M_0\). The right degree is four. Reversal from page 3 at scale \(-1\) (which also has cube \(-1\)) preserves \(L,W\) and fixes \(Z\), over either ground field. Thus \(1,Z,Z^2,Z^3\) is also a left basis.
+\newpage
+\section{Every outsider gives a power basis}
+Put \(e_i=Z^i\), \(0\le i<4\). We now use the same quartic on the full division ring. Since \(D-\dd_r\in L\), adjoining \(D\) gives \(F=L(D;\ad D)\) and \(J=W(D;\ad D)\). Indeed \([D,L]\subset L\), and \(D\) differentiates \(k\) and commutes with \(S,T\). Repeated brackets with \(r\) extract the top coefficient of a polynomial in \(D\) times a factorial, so its degree and leading coefficient are well defined. Moving \(D\) past a coefficient changes only lower powers. Thus leading coefficients multiply in order, and extend to fractions by taking quotients.
+
+For \(f\ne0\) in \(F\), take its leading coefficient in \(D\), then the weight symbol of that coefficient. Call the result \(\ell(f)\in k(p,v)\). It multiplies on products. In a sum keep terms of largest \(D\)-order and, among these, largest weight: their symbols add unless they cancel. For \(j\in J^\times\), the first coefficient belongs to \(W\), hence \(\ell(j)\in k(p,w)\).
+
+The \(e_i\) are independent on either side over \(J\): terms tied for the leading place in a relation would give a relation among the \(v^i\) over \(k(p,w)\). They span as well. Their right \(J\)-span contains \(L\), is stable under left multiplication by \(L\), and is stable under \(D\) by \(De_i=e_iD+[D,e_i]\). Finite dimension makes it stable under inverses, so it equals \(F\). The left proof uses \(e_iD=De_i-[D,e_i]\).
+
+\textit{Remove the constant coordinate.} Given \(u\notin J\), write \(u=\sum_{i=0}^3 e_i j_i\) in this basis and put \(h=u-j_0\). Among the nonzero terms \(e_i j_i\) of \(h\), take those tied for the leading place. Their sum of symbols is
+\[
+\ell(h)=\sum_{i\in I}v^i\ell(j_i)\ \notin\ k(p,w),
+\]
+where \(I\) indexes the tied terms. Indeed only \(i=1,2,3\) occur, and \(1,v,v^2,v^3\) are independent. The triple pole on page 4 implies that \(\ell(h)\) has degree four. Taking leading terms once more shows that \(1,h,h^2,h^3\) are independent over \(J\) on either side, hence are bases. Any intermediate division ring containing \(u\) contains \(h\) and its basis, hence all of \(F\). Iteration gives \([F:\Phi^n(F)]=4^n\) on either side.\hfill\(\square\)
+
+\smallskip
+\noindent\textit{Further checks.} The supplement verifies the six brackets by exact arithmetic. Its Lean theorem \texttt{RankTwo.rankTwoCounterexample} formalizes existence over \(\C\). For the related degree question for differential operators on curves, see Bell, Ingalls and Ramkumar \cite[\S3, Question 2]{bir}.
+\begin{thebibliography}{3}\small
+\bibitem{bir} J. P. Bell, C. Ingalls and R. Ramkumar, \emph{Embeddings of quotient division algebras of rings of differential operators}, \href{https://doi.org/10.1007/s11856-017-1485-z}{Israel J. Math. \textbf{219} (2017), 411--430}.
+\bibitem{dix} J. Dixmier, \emph{Sur les algèbres de Weyl}, Bull. Soc. Math. France \textbf{96} (1968), 209--242. \href{https://doi.org/10.24033/bsmf.1667}{doi:10.24033/bsmf.1667}.
+\bibitem{long} C. D. Long, \emph{An explicit counterexample to the rank-two Poisson conjecture}, \href{https://arxiv.org/abs/2608.23777}{arXiv:2608.23777} (2026), \S8 and Appendix B.
+\end{thebibliography}
+\end{document}

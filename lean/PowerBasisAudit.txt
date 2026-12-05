@@ -1,0 +1,33 @@
+'RankTwo.Fractions.phiFraction_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.QuarticSymbol.degree_and_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.QuarticSymbol.noIntermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.PowerBasisTransfer.centered_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.PowerBasisTransfer.translatedPowerBases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.PowerBasisTransfer.subring_eq_top_of_powerBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.QuarticTransfer.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure RankTwo.Fractions.WeylSymbolData : Type
+number of parameters: 0
+fields:
+  RankTwo.Fractions.WeylSymbolData.symbol : RankTwo.PowerBasisTransfer.Symbol RankTwo.Fractions.F
+      RankTwo.Fractions.SymbolField
+  RankTwo.Fractions.WeylSymbolData.scalar : ∀ (j : RankTwo.Fractions.F),
+      self.symbol.lead (RankTwo.Fractions.phiFraction j) ∈ RankTwo.Fractions.BaseSymbolField
+  RankTwo.Fractions.WeylSymbolData.symbolZ : self.symbol.lead RankTwo.Fractions.fibreZ = RatFunc.X
+  RankTwo.Fractions.WeylSymbolData.rightBasis : RankTwo.Fractions.RightBasis
+  RankTwo.Fractions.WeylSymbolData.rightBasis_apply : ∀ (i : Fin 4), self.rightBasis i = RankTwo.Fractions.fibreZ ^ ↑i
+  RankTwo.Fractions.WeylSymbolData.leftDimension : RankTwo.Fractions.imageLeftDimension = 4
+constructor:
+  RankTwo.Fractions.WeylSymbolData.mk
+    (symbol : RankTwo.PowerBasisTransfer.Symbol RankTwo.Fractions.F RankTwo.Fractions.SymbolField)
+    (scalar :
+      ∀ (j : RankTwo.Fractions.F), symbol.lead (RankTwo.Fractions.phiFraction j) ∈ RankTwo.Fractions.BaseSymbolField)
+    (symbolZ : symbol.lead RankTwo.Fractions.fibreZ = RatFunc.X) (rightBasis : RankTwo.Fractions.RightBasis)
+    (rightBasis_apply : ∀ (i : Fin 4), rightBasis i = RankTwo.Fractions.fibreZ ^ ↑i)
+    (leftDimension : RankTwo.Fractions.imageLeftDimension = 4) : RankTwo.Fractions.WeylSymbolData
+@[reducible] def RankTwo.Fractions.imageLeftDimension : ℕ :=
+Module.finrank RankTwo.Fractions.F RankTwo.Fractions.F
+RankTwo.Fractions.weylTranslatedPowerBases (data : RankTwo.Fractions.WeylSymbolData) (u : RankTwo.Fractions.F)
+  (hu : u ∉ Set.range ⇑RankTwo.Fractions.phiFraction) :
+  have h := u - RankTwo.Fractions.phiFraction (MulOpposite.unop ((data.rightBasis.repr u) 0));
+  ∃ br bl, (∀ (i : Fin 4), br i = h ^ ↑i) ∧ ∀ (i : Fin 4), bl i = br i
+'RankTwo.Fractions.weylTranslatedPowerBases' depends on axioms: [propext, Classical.choice, Quot.sound]
