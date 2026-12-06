@@ -1,0 +1,5 @@
+'RankTwoAudit.UpperBounds.right_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoAudit.UpperBounds.left_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoAudit.PhysicalIndex.data_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoAudit.PhysicalIndex.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoAudit.PhysicalIndex.no_intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]

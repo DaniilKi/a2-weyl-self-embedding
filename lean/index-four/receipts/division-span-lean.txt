@@ -1,0 +1,7 @@
+'RankTwo.Fractions.exists_weyl_right_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fractions.right_index_le_four_of_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fractions.left_index_eq_four_of_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fractions.weylSymbolDataOfTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fractions.no_intermediate_subring_of_symbol_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fractions.exists_fraction_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fractions.nonempty_symbol_data_of_polynomial_tests' depends on axioms: [propext, Classical.choice, Quot.sound]

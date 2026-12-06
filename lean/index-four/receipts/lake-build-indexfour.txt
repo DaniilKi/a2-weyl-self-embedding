@@ -1,0 +1,14 @@
+index-four/ImageSymbol.lean:152:0: '_private.ImageSymbol.0.RankTwoAudit.ImageSymbol.pbw' depends on axioms: [propext, Classical.choice, Quot.sound]
+index-four/ImageSymbol.lean:153:0: '_private.ImageSymbol.0.RankTwoAudit.ImageSymbol.pack_ne_zero' depends on axioms: [propext,
+index-four/ImageSymbol.lean:154:0: 'RankTwoAudit.ImageSymbol.image_symbol_of_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+index-four/NamedSymbols.lean:131:0: 'RankTwoAudit.NamedSymbols.chart_leads' depends on axioms: [propext, Classical.choice, Quot.sound]
+index-four/NamedSymbols.lean:132:0: 'RankTwoAudit.NamedSymbols.output_leads' depends on axioms: [propext, Classical.choice, Quot.sound]
+index-four/NamedSymbols.lean:133:0: 'RankTwoAudit.NamedSymbols.T_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+index-four/NamedSymbols.lean:134:0: 'RankTwoAudit.NamedSymbols.D_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+index-four/PhysicalImage.lean:22:0: 'RankTwoAudit.PhysicalImage.polynomial_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+index-four/PhysicalImage.lean:23:0: 'RankTwoAudit.PhysicalImage.exists_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+index-four/PhysicalIndex.lean:35:0: 'RankTwoAudit.PhysicalIndex.data_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+index-four/PhysicalIndex.lean:36:0: 'RankTwoAudit.PhysicalIndex.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+index-four/PhysicalIndex.lean:37:0: 'RankTwoAudit.PhysicalIndex.no_intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3251 jobs).
+BUILD_EXIT=0

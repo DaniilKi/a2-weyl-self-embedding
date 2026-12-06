@@ -1,0 +1,7 @@
+'_private.ImageSymbol.0.RankTwoAudit.ImageSymbol.pbw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.ImageSymbol.0.RankTwoAudit.ImageSymbol.pack_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RankTwoAudit.ImageSymbol.image_symbol_of_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoAudit.PhysicalImage.polynomial_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoAudit.PhysicalImage.exists_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]

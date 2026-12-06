@@ -1,0 +1,3 @@
+'RankTwoAudit.GeneratorRecovery.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoAudit.GeneratorRecovery.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoAudit.GeneratorRecovery.momenta' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -4,11 +4,14 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={A proper self-embedding of the second Weyl algebra},pdfauthor={Daniil Kiselev}}
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\C}{\mathbb C}
 \newcommand{\ad}{\operatorname{ad}}
 \newcommand{\Frac}{\operatorname{Frac}}
 \newcommand{\dd}{\partial}
+\newcommand{\E}{A_2(\C)}
 \setlength{\parindent}{1em}
 \setlength{\parskip}{2pt}
 \raggedbottom
@@ -19,7 +22,7 @@
 {\large Daniil Kiselev}
 \end{center}
 \begin{abstract}
-We construct two commuting Weyl pairs whose first position operator is a reducible polynomial. This gives a proper self-embedding of \(A_2(\C)\). Its image in the quotient division ring has index four on both sides and no proper intermediate division ring. The construction is defined over \(\Q\).
+We construct two commuting Weyl pairs whose first position operator is a reducible polynomial. This gives a proper self-embedding of \(A_2(\C)\). Its image in the quotient division ring has index four on both sides and no proper intermediate division ring. The construction is defined over \(\Q\). For complex coefficients the existence of the embedding and the index four with no intermediate subring are checked in Lean; the rational case and the iterates remain hand proofs. We also record two things the embedding does not give for rank one.
 \end{abstract}
 \section{Start with a coordinate that splits}
 In \(A_2(K)=K[x,q]\langle\dd_x,\dd_q\rangle\), the element \(x\) is irreducible. Indeed, give all four generators degree one. The associated graded ring is a polynomial ring, so degrees add in a product and an element of degree zero is scalar. Now put
@@ -140,7 +143,71 @@ The \(e_i\) are independent on either side over \(J\): terms tied for the leadin
 where \(I\) indexes the tied terms. Indeed only \(i=1,2,3\) occur, and \(1,v,v^2,v^3\) are independent. The triple pole on page 4 implies that \(\ell(h)\) has degree four. Taking leading terms once more shows that \(1,h,h^2,h^3\) are independent over \(J\) on either side, hence are bases. Any intermediate division ring containing \(u\) contains \(h\) and its basis, hence all of \(F\). Iteration gives \([F:\Phi^n(F)]=4^n\) on either side.\hfill\(\square\)
 
 \smallskip
-\noindent\textit{Further checks.} The supplement verifies the six brackets by exact arithmetic. Its Lean theorem \texttt{RankTwo.rankTwoCounterexample} formalizes existence over \(\C\). For the related degree question for differential operators on curves, see Bell, Ingalls and Ramkumar \cite[\S3, Question 2]{bir}.
+\noindent\textit{Related question.} For the degree question for differential operators on curves, see Bell, Ingalls and Ramkumar \cite[\S3, Question 2]{bir}.
+
+\newpage
+\section{Status and scope}
+\textit{Hand proofs.} Theorem~\ref{main}, for both $K=\Q$ and $K=\C$ and including the indices $4^n$ of the iterates, is a hand proof (sections 1--5). \textit{Exact computation.} The script \texttt{support/01/check\_operators.py} verifies the six Weyl brackets, the polynomiality of the four operators and the four spanning identities in exact rational arithmetic.
+
+\textit{Lean, complex coefficients only.} The Lean files are in the repository (directories \texttt{lean/} and \texttt{lean/index-four/}). They state and prove the following, for $K=\C$.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item \texttt{RankTwo.rankTwoCounterexample}: the four operators define an injective, non-surjective endomorphism of the Lean model of $\E$ (the Weyl algebra of the library \emph{algebraic-analysis}).
+\item In \texttt{index-four/PhysicalIndex.lean}, with $F$ the right Ore division ring of that algebra and $\tilde\Phi$ the extension of the Lean endomorphism to $F$: (a) \texttt{data\_exists}: the record \texttt{WeylSymbolData} exists. It packages the multiplicative leading symbol on all of $F$, its values on image fractions and on $Z$, the right power basis $1,Z,Z^2,Z^3$ and the left dimension. Earlier versions of the Lean audit took this record as a hypothesis; the symbol, spanning and basis arguments of sections 4--5 are now constructed in Lean. (b) \texttt{indices}: $F$ has dimension $4$ over $\tilde\Phi(F)$ on the right and on the left. (c) \texttt{no\_intermediate}: every unital subring $U$ of $F$ containing $\tilde\Phi(F)$ equals $\tilde\Phi(F)$ or $F$.
+\end{enumerate}
+Each of these declarations reports \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} and nothing else under \texttt{\#print axioms}. No \texttt{sorry} occurs in the new files and their import chain contains no \texttt{native\_decide}. (A stand-alone file of the working project uses \texttt{native\_decide} for one PBW certificate; nothing above imports it.) Some brackets are discharged with \texttt{decide +kernel}, which adds no axiom.
+
+\textit{Trust boundary.} (i) The Lean kernel, Mathlib and the pinned revision of algebraic-analysis, taken as compiled libraries. (ii) Fidelity of the formal model: the Lean definitions of the endomorphism, of the Ore division ring and of the twisted module actions have been compared with the formulas of this paper only by reading, and no independent confirmation exists that the formal model is the intended algebra; the theorems are statements about the Lean objects. (iii) The twenty new modules were rebuilt from source inside the repository (see its \texttt{README} for the command and result); the third-party libraries were used as compiled. What is \emph{not} Lean-checked: rational coefficients, the iterates $\Phi^n$ with index $4^n$, and polynomiality over $\Q$. An earlier register's remark about ``\texttt{native\_decide} arithmetic'' does not apply to the declarations listed above.
+
+\textit{Review and priority.} The review so far is internal: AI research agents (OpenAI Codex and Anthropic Claude) directed by the author, with a second agent for parts of the argument. No outside specialist has reviewed this paper or its Lean files. The rank-two map with the same $r=x(2-3xq)$ and the endomorphism of the fourth Weyl algebra are due to Long \cite{long}. We have not found the present embedding of the second Weyl algebra, nor the index statement, in the literature; this is not a guarantee of priority. The work was produced with AI research agents under the author's direction.
+
+\section{What the embedding does not give for rank one}
+One way from rank two to rank one is to restrict $\Phi$ along a Weyl coordinate of the target. We record what is and is not available for this $\Phi$. Put $E=\E$, $R=\Phi(x)=x(2-3xq)$ and $I=\Phi(E)=\C\langle R,T,D,S\rangle$. An \emph{ambient Weyl coordinate} is $\sigma(x)$ with $\sigma\in\operatorname{Aut}E$. The units of $E$ are the nonzero scalars, and the differential order is additive, since the associated graded ring is a domain.
+
+\begin{lemma}\label{lnd}
+If $w$ is an ambient coordinate, $\ad w$ is locally nilpotent on $E$.
+\end{lemma}
+\begin{proof}
+$\ad x$ kills $x,q,\dd_q$ and sends $\dd_x$ to $-1$, so it lowers the $\dd_x$-degree of normally ordered monomials. Transport by $\sigma$.
+\end{proof}
+
+\begin{proposition}\label{coord}
+\emph{(Hand proof, rebuilt and checked by an agent other than the one that first wrote it; exact check \texttt{support/01/check\_coordinates.py}.)}
+(a) If $\ad U$ is locally nilpotent on $E$, then $[U,R]$ is not a nonzero scalar.
+(b) For nonconstant $f\in\C[t]$, $f(R)$ is not an ambient coordinate.
+\end{proposition}
+\begin{proof}
+(a) Suppose $[U,R]=c\neq0$. In characteristic zero $\exp(\ad U)$ is an automorphism of $E$, and it sends $R$ to $R+c$. Now $R=x\cdot(2-3xq)$ is a product of two non-scalars, whereas $R+c=c+2x-3x^2q$ is irreducible in $E$: a factorization has factors of order zero, hence lies in $\C[x,q]$, where $c+2x-3x^2q$ is linear in $q$ with coprime coefficients $c+2x$ and $-3x^2$. An automorphism preserves irreducibility, a contradiction.
+
+(b) Every translate $\sigma(x-c)$ of a coordinate is irreducible, because $x-c$ is (degree one in the Bernstein grading, whose graded ring is a polynomial ring). If $f(R)=\sigma(x)$, then $f(R)-f(0)$ is irreducible. But $f(R)-f(0)=R\,h(R)=x\cdot\bigl((2-3xq)h(R)\bigr)$ for the polynomial $h$ with $t\,h(t)=f(t)-f(0)$, and both factors are non-scalar.
+\end{proof}
+
+\begin{proposition}\label{image}
+\emph{(Hand proof by the Codex agents with an internal audit. The rebuilding agent re-read the argument and found no gap, but did not rebuild its basis calculation for the order-zero part of the fibre algebra; this statement is reported, not independently rebuilt.)}
+An element $P\in I$ with $\ad P$ locally nilpotent on $E$ lies in $\C[R]$. Consequently, by Proposition~\ref{coord}(b), no element of $I$ is an ambient Weyl coordinate.
+\end{proposition}
+This covers the family $U=D+F(R,S+T^k)$ (each member has $[U,R]=1$, so Proposition~\ref{coord}(a) applies to it directly) and all elements of positive transverse order. It is a statement about this embedding and the elements of its image. Arbitrary conjugations of $I$ inside the division ring, rational coordinate systems (such as $x=R/y$, $q=y(2-y)/(3R)$ in $F$) and two or more added spectator pairs are not covered. Sources, in the research workspace under \texttt{research/astra-dec05/}: the files named \texttt{RANK\_TWO\_SIMULTANEOUS\_COORDINATES}, \texttt{AMBIENT\_ADJOINT\_AUDIT} and \texttt{PUNCTURED\_FIBRE\_AUDIT} (Markdown).
+
+\medskip
+Now fix $r\ne0$, put $a=r^3$ and let $L_a$ be the division ring generated by $H,y$ with $[H,y]=a$; set $m=y^{-1}$ and take $Z,K_0,A,B$ as in section 1. These are the operators of the generic fibre at the value $r$.
+
+\begin{proposition}\label{fixed}
+\emph{(Hand proof, due to the Codex agents; rebuilt step by step here; the identities and the extraction formula were checked exactly with $a$ symbolic by \texttt{support/01/check\_fixed\_fibre.py}; no outside review.)}
+For every $s\ge1$ there is no unital $\C$-algebra homomorphism $\iota:L_a\to\operatorname{Frac}A_s(\C)$ with $\iota(A),\iota(B)\in A_s(\C)$. In particular, the fixed-fibre pair has no polynomial chart in any Weyl rank.
+\end{proposition}
+\begin{proof}
+Write $P=\C\langle A,B\rangle$ and $U=HZ$. Exact computation gives $[A,B]=5184a$ and
+\begin{align*}
+216y&=B-ZA-12U, & 72yZ&=A^2-ZB-12HA-288,\\
+HU&=Z+yA-24yH-12a, & 72yH&=12yA-HB+UA+12Z+72a,
+\end{align*}
+together with $H^2=1+yZ$ and $yU=H(yZ)-aZ$. Let $V=P+ZP+HP+UP$, a right $P$-module. The identities put $y,yZ,yH,HU,H^2$ in $V$, hence $HV\subseteq V$, and then $yV\subseteq V$. As $1\in V$, all $y^i\in V$ for $i\ge0$. Reversing products and conjugating by $y$ carries the operators of parameter $-a$ to $A,B$ (checked), so the same argument gives a finite left $P$-module $V'$ containing all $y^j$.
+
+Put $E=A_s(\C)$ and suppress $\iota$. Since $P\subset E$, clearing common denominators of the four generators of $V$ on the left and of $V'$ on the right gives nonzero $d,e\in E$ with $dy^i\in E$ and $y^je\in E$ for all $i,j\ge0$; thus $dy^iA^ny^je\in E$. In left-coefficient normal form in $H$, $A^n$ has order $4n$ and top coefficient $y^{-2n}$, so $(\ad y)^{4n}(A^n)=(4n)!\,a^{4n}y^{-2n}$ (checked for $n=1,2$), a linear combination of the $y^iA^ny^{4n-i}$. Hence $dy^{-2n}e\in E$ for all $n$.
+
+Give $E$ the Bernstein filtration. Then $\operatorname{gr}E=G$ is a polynomial ring, and the principal symbol $\sigma$ extends multiplicatively to $\operatorname{Frac}E$ with values in $\operatorname{Frac}G$. Let $f=\sigma(y)=u/v$ in lowest terms. Since $\sigma(d)u^n/v^n\in G$ for all $n$, $v$ is a unit; since $\sigma(d)\sigma(e)v^{2n}/u^{2n}\in G$ for all $n$, $u$ is a unit. So $f=c\in\C^\times$ and $y$ has degree $0$. As $[H,y]\ne0$, $y\neq c$, and the symbols cancel, so $\deg(y-c)<0$. By the binomial theorem $d(y-c)^n\in E$ for all $n$, but $\deg d+n\deg(y-c)\to-\infty$, while nonzero elements of $E$ have degree $\ge0$. Contradiction.
+\end{proof}
+\noindent\emph{Scope.} The scalar $r$ is fixed, and the target is the \emph{whole} division ring $L_a$. The operators $A,B$ alone generate an abstract Weyl algebra ($[A,B]=5184a$) and are not excluded from being polynomial under some other embedding of that smaller algebra. The hypothesis that $a$ is a nonzero constant is essential: in the rank-two construction $r$ varies and is not inverted by a polynomial. A special case was proved separately by an Anthropic Claude agent and checked by one referee: restricting to the level set $R=c\ne0$ gives an order-$(4,6)$ pair $(S_c,T_c)$ on $\C^*$ with $[S_c,T_c]=1$, and no automorphism of the differential operators on $\C^*$ makes both polynomial (entry 146 of the internal Claude register; hand proof, not reviewed outside; it does not cover ramified changes of variable, which Proposition~\ref{fixed} does). None of this says anything about the open rank-one problem itself, about other proper inclusions, or about mixed coordinate systems after adjoining spectator pairs.
+
 \begin{thebibliography}{3}\small
 \bibitem{bir} J. P. Bell, C. Ingalls and R. Ramkumar, \emph{Embeddings of quotient division algebras of rings of differential operators}, \href{https://doi.org/10.1007/s11856-017-1485-z}{Israel J. Math. \textbf{219} (2017), 411--430}.
 \bibitem{dix} J. Dixmier, \emph{Sur les algèbres de Weyl}, Bull. Soc. Math. France \textbf{96} (1968), 209--242. \href{https://doi.org/10.24033/bsmf.1667}{doi:10.24033/bsmf.1667}.
