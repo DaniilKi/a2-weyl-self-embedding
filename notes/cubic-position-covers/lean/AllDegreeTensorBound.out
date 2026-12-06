@@ -1,0 +1,6 @@
+leanrun: slot slot2, free 16 GB, compiling notes/cubic-position-covers/lean/AllDegreeTensorBound.lean
+'AllDegreeTensorBound.local_tensor_cost' depends on axioms: [propext, Quot.sound]
+'AllDegreeTensorBound.two_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllDegreeTensorBound.no_independent_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanrun: exit 0
+EXIT=0

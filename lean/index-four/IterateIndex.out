@@ -1,0 +1,5 @@
+leanrun: slot slot1, free 20 GB, compiling lean/index-four/IterateIndex.lean
+'IterateIndex.finrank_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IterateIndex.finrank_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanrun: exit 0
+EXIT=0

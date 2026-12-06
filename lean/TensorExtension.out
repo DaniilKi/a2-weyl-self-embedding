@@ -1,0 +1,6 @@
+leanrun: slot slot1, free 12 GB, compiling lean/TensorExtension.lean
+lean/TensorExtension.lean:51:22: warning: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+'TensorExtension.tensor_map_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TensorExtension.tensor_map_not_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanrun: exit 0
+EXIT=0

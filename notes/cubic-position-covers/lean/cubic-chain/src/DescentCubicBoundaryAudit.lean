@@ -1,0 +1,14 @@
+import DescentBirationalBoundaryBatch
+import DescentCubicBirationalModel
+import NoncyclicChebyshevTarget
+import DescentRegularMate
+
+namespace CubicDescentAssembly
+#print axioms simple_companion_double_descends
+#print axioms regular_mate_requires_unit
+#print axioms geometric_cubic_birational_model
+#print axioms faithful_affine_ramified_rows
+#print axioms polynomial_generation_gives_mate
+#print axioms regenerative_cubic_birational_boundary
+#print axioms cubic_no_regeneration_of_birational_weyl
+end CubicDescentAssembly

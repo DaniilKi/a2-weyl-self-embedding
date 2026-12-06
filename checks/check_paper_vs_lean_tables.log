@@ -1,0 +1,25 @@
+denominators {'denS': 84934656, 'denT': 4057816381784064, 'denL': 430811548122492677652480}
+{'opS': [42, 32, 21, 12, 5], 'opT': [104, 84, 65, 48, 33, 20, 9], 'opL': [237, 208, 180, 152, 126, 102, 80, 60, 42, 26, 12]}
+ok   b(0)=1, b'(0)=0, b(2)=-5, b'(2)=-3/2, J(2)=-34/5
+ok   Lean's bW = paper's b
+ok   Lean's integralW = int_0^y b
+ok   5r d_r + 9y d_y = -4x d_x + (4q-3y^2/r) d_q
+ok   b as element: expanded form = paper form
+ok   (1a) H - 1 = y^2 L
+ok   (1b) y Z = H^2 - 1
+ok   (1c) [H,y] = r^3
+ok   Lean's Jw = paper's L (beta = V - 9q^2)
+sizes: H 15 Z 54 A 347 B 1217
+S table element: 276 terms, 0.0s
+T table element: 1133 terms, 0.3s
+D table (beta part): 5564 terms, 3.9s
+orders S,T,D: 4 6 10
+ok   (2a) R^2 S = A - 24
+ok   (2b) 5184 R T = B
+ok   (3) 5 R^4 D = Euler - Z - 4 R^3 S T + 144 R T + 4 R^3
+ok   (4a) [D,R] = 1
+ok   (4b) [S,T] = 1
+ok   (4c) [R,S] = 0 and [R,T] = 0
+ok   (4d) [D,S] = 0 and [D,T] = 0
+ok   (4e) [A,B] = 5184 r^3
+PASS

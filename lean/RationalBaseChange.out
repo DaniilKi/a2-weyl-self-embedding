@@ -1,0 +1,35 @@
+leanrun: slot slot1, free 16 GB, compiling lean/RationalBaseChange.lean
+lean/RationalBaseChange.lean:58:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+lean/RationalBaseChange.lean:161:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+lean/RationalBaseChange.lean:172:16: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+lean/RationalBaseChange.lean:178:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'RankTwo.BaseChange.rankTwoCounterexample_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.BaseChange.rankTwoCounterexample_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanrun: exit 0
+EXIT=0

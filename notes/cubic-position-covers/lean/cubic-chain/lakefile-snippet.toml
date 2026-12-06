@@ -1,0 +1,7 @@
+# Add to the lakefile.toml of a project that already requires Mathlib and algebraicAnalysis
+# (same pins as publication-repositories/a2-weyl-self-embedding/lean: algebraicAnalysis 22b3946c, Mathlib c55e6e78, Lean 4.35.0-rc3).
+# Place the contents of cubic-chain/src/ in a directory `cubic-chain/` of that project.
+[[lean_lib]]
+name = "CubicChain"
+srcDir = "cubic-chain"
+roots = ["DescentOriginalCubicAudit"]

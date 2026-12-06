@@ -1,0 +1,23 @@
+leanrun: slot slot2, free 20 GB, compiling lean/index-four/IterateIndexApply.lean
+lean/index-four/IterateIndexApply.lean:37:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+lean/index-four/IterateIndexApply.lean:38:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'RankTwoAudit.IterateIndexApply.left_iterates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoAudit.IterateIndexApply.opposite_self_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoAudit.IterateIndexApply.op_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwoAudit.IterateIndexApply.right_iterates' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanrun: exit 0
+EXIT=0

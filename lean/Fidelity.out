@@ -1,0 +1,21 @@
+leanrun: slot slot1, free 15 GB, compiling lean/Fidelity.lean
+lean/Fidelity.lean:105:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'RankTwo.Fidelity.weyl_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fidelity.faithful_polynomial_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fidelity.phi_on_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fidelity.H_and_Z_factorisations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fidelity.S_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fidelity.T_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fidelity.numeratorD_unfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fidelity.D_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fidelity.output_brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankTwo.Fidelity.paper_main_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanrun: exit 0
+EXIT=0

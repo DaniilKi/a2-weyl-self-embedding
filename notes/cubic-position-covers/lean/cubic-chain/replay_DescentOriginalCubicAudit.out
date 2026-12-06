@@ -1,0 +1,21 @@
+leanrun: slot slot2, free 15 GB, compiling notes/cubic-position-covers/lean/cubic-chain/src/DescentOriginalCubicAudit.lean
+'BirationalBridge.physical_pair_spreads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirationalBridge.same_pair_good_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirationalBridge.GoodPairPrime.centre_automorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirationalBridge.GoodPairPrime.no_polynomial_rows_at_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirationalBridge.ramifiedSubstitution_double_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDescentAssembly.geometric_marked_physical_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDescentAssembly.PhysicalDouble.polynomial_certificate_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicDescentAssembly.marked_pair_polynomial_source_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDescentAssembly.PhysicalDouble.marked_polynomial_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicDescentAssembly.PhysicalDouble.common_prime_excludes_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicDescentAssembly.original_cubic_no_regeneration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDescentAssembly.rational_cubic_twisted_field_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanrun: exit 0
+EXIT=0

@@ -1,0 +1,43 @@
+# Model fidelity: which Lean object is which paper object (units 01 and 07), 6 December 2026
+
+"Checked by reading" below means: I read the Lean definition and compared it with the paper. "Checked in Lean" means a compiled theorem in this folder. "Checked by computation" means an exact Python check in `checks/`.
+
+## Paper 01 (A proper self-embedding of the second Weyl algebra)
+
+| Paper object | Lean object | How the match is established |
+|---|---|---|
+| `A_2(C)`, generators `x, q, d_x, d_q`, relations `[d_x,x]=[d_q,q]=1`, others commute | `WeylAlg C 2` of the library algebraicAnalysis (`W`); generators `posX, posQ, momP, momZ` | `Fidelity.weyl_relations` (the six relations hold in `W`); `Fidelity.faithful_polynomial_representation` (the library's `OreTable.rep : W -> End(C[x,q])` is injective, sends `posX, posQ` to multiplication by `x, q`, and `momP, momZ` to `d/dx, d/dq`): so `W` is the genuine Weyl algebra (it has the standard faithful representation), not a quotient. Simplicity (`isSimpleRing_weylAlg`) is a library theorem. |
+| `Phi`, `Phi(x)=R, Phi(q)=T, Phi(d_x)=D, Phi(d_q)=S` | `RankTwo.phi`, `newR, newQ, newP, newZ` | `Fidelity.phi_on_generators`, `Fidelity.output_brackets` (the six Weyl brackets of `R,T,D,S`) |
+| `y = 2-3xq`, `r = xy`, `H`, `K`, `Z`, `A`, `B` | `Yw, Rw, Hw, Kw, Zw`, `numeratorA, numeratorB` (`LaurentChart`) | In Lean, for the LEAN operators `Hw, Kw, Zw` (defined in `LaurentChart` through `hW` and `betaW = V - 9q^2`, not through the paper's formula `H = b - r^2 V/3 - x r^2/2`): `Fidelity.H_and_Z_factorisations`, `Fidelity.S_numerator` (`r^2 S = A - 24`), `Fidelity.T_numerator` (`5184 r T = B`), `Fidelity.D_numerator` (`5 r^4 D` = numerator of the paper). That the Lean `Hw, Kw, Zw` are the paper's `H, K_0, Z` is NOT a Lean theorem: it is carried only by `checks/check_paper_vs_lean_tables.py` (next row). Corrected after the referee's finding C1. |
+| the integer coefficient tables of `S, T, D` actually used by the Lean theorem (`opS, opT, opL`, denominators) | `Witness.lean` | `checks/check_paper_vs_lean_tables.py`: an independent noncommutative implementation of `A_2(Q)` builds the paper's `y, r, V, b, H, J, Z, K, A, B, S, T, D` from the formulas of the paper and compares them with the tables: `R^2 S = A-24`, `5184 R T = B`, `5 R^4 D = Euler - Z - 4 R^3 S T + 144 R T + 4 R^3`, the six brackets, and the four interpolation conditions on `b`. PASS (rerun 6 December 2026). |
+| main Theorem: `Phi` injective and not surjective | `RankTwo.rankTwoCounterexample`; `Fidelity.paper_main_statement` | Lean theorem; statement read back with the generator values. |
+| same over `K = Q` or a subfield of `C` | `RankTwo.BaseChange.rankTwoCounterexample_field/_rat` (new, `RationalBaseChange.lean`) | Lean theorem; the endomorphism is the pullback of `phi` along the inclusion `psi : A_2(K) -> A_2(C)`; `psi_PhiK` records `psi o Phi_K = phi o psi`. |
+| `F = Frac A_2(C)`, `Phi~` | `Fractions.F` (opposite of the Ore localisation of `W^op` at its nonzero elements), `ofWeyl`, `phiFraction` | `FidelityFractions.lean`: `ofWeyl` injective, `phiFraction` injective, `phiFraction (ofWeyl x) = ofWeyl (phi x)`. By reading: `F` has a `DivisionRing` instance obtained from the library's Ore domain theory, so it is the fraction division ring; uniqueness of the Ore localisation is not re-proved. |
+| index: `dim_{Phi~(F)} F = 4` on the right and on the left; no intermediate division ring | `PhysicalIndex.indices` (right: `finrank F^op F` through `phiFraction.op`; left: `imageLeftDimension`); `PhysicalIndex.no_intermediate` (for unital subrings, stronger) | `FidelityFractions.paper_index_statement` restates both; the module structures are `Module.compHom F phiFraction(.op)`, i.e. `a . f = Phi~(a) f` (resp. `f . Phi~(a)`), the usual dimension of `F` over the subfield `Phi~(F)`. |
+| index `4^n` of the n-th iterate | `IterateIndexApply.left_iterates/right_iterates` | the n-fold iterate is `phiFraction ^ n` (monoid power in `F ->+* F`); the tower law is proved abstractly in `IterateIndex.lean`. |
+
+Not modelled in Lean (paper 01): the identification of the Lean operators `Hw, Kw, Zw` with the paper's `H, K_0, Z` (Python only); the statement over a field K of characteristic zero not embedded in C; indices over K; everything in section 7 except the abstract product lemma (`LndProduct.lean`); irreducibility of `c+2x-3x^2 q` (Prop 1(b)).
+
+Residual risk, honestly: the library `WeylAlg` is a RingQuot of a free algebra on the four generators. The faithful representation shows that the quotient is not collapsed (injective `rep`) and the relations hold. So `W` is the Weyl algebra, provided one trusts the library's definition of the generators; I found nothing suggesting a mismatch.
+
+## Paper 07 (Degree-three position covers on a longitudinal Weyl fibre)
+
+Statement checked: `CubicDescentAssembly.original_cubic_no_regeneration (u h : positionField) (P Q : longitudinal) (unit : Q*P-P*Q=1) (degree : max natDegree(num) natDegree(denom) of (positionLineEquiv u) = 3) : generatedOverParameter u (twistedMomentum u h) != generatedOverParameter (embedChart P) (embedChart Q)`.
+
+| Paper (Theorem, abstract) | Lean | Reading |
+|---|---|---|
+| `y = 2-3xq`, `r = xy`, `k = Q(r)`, `t = 1/x` | `Chart.A = MvPolynomial (Fin 2) Q`, `x, q, y` as in the paper (`CubicChartReduction`), `BaseLine = RatFunc Q`, `SourceLine = RatFunc BaseLine` | same formulas; `positionLineEquiv : positionField ~= Q(r)(t)` identifies the position field `Q(x,q)` with `k(t)` |
+| the ambient division ring of rational differential operators in the original chart | `Ambient = (OreLocalization (WeylAlg Q 2)^op ...)^op` (`CubicAmbientChart`): `Frac A_2(Q)` | `embedChart : longitudinal -> Ambient` goes through the library isomorphism `PolynomialOperators.weylEquiv Q 2` between `A_2(Q)` and the finite-order differential operators on `Q[x,q]` |
+| `u in k(t)` of degree three, `h in k(t)` | `u h : positionField`, hypothesis `degree` | degree = `max(natDegree num, natDegree denom)` of the rational function of `t` over `Q(r)`, which equals `[k(t):k(u)]` (`position_line_degree`) |
+| `d/dt`, with `t = 1/x` | `genericDerivative = -(1/3) V` with `V = 3x^2 d_x + (2-6xq) d_q` (`tangent`); `positionDerivative a = [genericDerivative, a]` | `V(1/x) = -3`, so `-V/3` sends `t` to `1`: matches |
+| twisted momentum `(u')^{-1}(d_t + h)` | `twistedMomentum u h = (positionDerivative u)^{-1} * (genericDerivative + h)` | same, with `u' = positionDerivative u` (nonzero for `u` of degree three) |
+| the division subring generated over `k` by `u` and the twisted momentum | `generatedOverParameter U V = Subfield.closure {embedChart (r), U, V}` | division closure of `{r, U, V}` in `Ambient`; it contains `Q`, hence `Q(r)`: same as the division subring generated over `Q(r)` |
+| longitudinal operators globally regular in the original `x,q` chart | `longitudinal = DifferentialOperators.algebra inf centralizer {r}` in `Module.End Q Q[x,q]` | finite-order differential operators on `Q[x,q]` (polynomial coefficients, i.e. regular on the whole chart) commuting with multiplication by `r` |
+| "Weyl pair" | `P Q : longitudinal` with `Q*P - P*Q = 1` | the sign convention is immaterial: `(P,Q) -> (Q,-P)` swaps it and does not change the generated field |
+| conclusion: no such pair generates the subring | `generatedOverParameter u (twistedMomentum u h) != generatedOverParameter (embedChart P) (embedChart Q)` | exactly the negation of "generates", for every `h` and every `u` of degree exactly 3 |
+
+Differences from the paper, all harmless but to be stated:
+1. Field: `Q` and `Q(r)`; the paper's main theorem is also over `Q` (its last cyclic case uses `Q`). The all-degree addendum (all characteristic-zero constant fields) has no Lean counterpart.
+2. Route: the Lean proof is not the hand proof. It passes to a marked physical double over `AlgebraicClosure BaseLine`, then to a good prime (`GoodPrime`, `SamePairPrime`), with a centre-automorphism and polynomial-row obstruction. The hand proof uses two-component balance, Riemann-Hurwitz and a case split (and, in the one-exceptional-value case, Lauritzen-Thomsen). So the Lean theorem and the hand theorem are two different proofs of the same statement. I did not compare intermediate lemmas.
+3. The Lean chain does not use Lauritzen-Thomsen: the closure contains no `sorry`, and the entry file prints only the three standard axioms (`lean/CubicAuditReplay.out`).
+4. Reading-only: that the library's `DifferentialOperators.algebra` is the algebra of finite-order differential operators meant in the paper (`weylEquiv` proves it equals the Weyl algebra, i.e. polynomial-coefficient operators, which is what the paper means).

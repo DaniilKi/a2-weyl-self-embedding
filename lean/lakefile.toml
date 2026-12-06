@@ -14,9 +14,9 @@ roots = ["Relations", "Witness"]
 
 [[lean_lib]]
 name = "ReviewProofs"
-roots = ["Audit", "ImageCodimension", "Iterates", "LaurentChart", "LaurentFibre", "Obstruction", "OrderFourNumerator", "OrderSixNumerator", "OreTable", "PowerBasisAudit", "QuarticSymbolDegree", "QuarticTransfer", "RankOneCheckpoint", "RankTwo", "Soundness", "TranslatedPowerBasis", "Transverse", "TransverseAssembly", "TransverseJets", "TransverseRows", "TransverseTable", "WeylFractions", "WeylPowerBasis", "WeylWitness"]
+roots = ["Audit", "ImageCodimension", "Iterates", "LaurentChart", "LaurentFibre", "Obstruction", "OrderFourNumerator", "OrderSixNumerator", "OreTable", "PowerBasisAudit", "QuarticSymbolDegree", "QuarticTransfer", "RankOneCheckpoint", "RankTwo", "Soundness", "TranslatedPowerBasis", "Transverse", "TransverseAssembly", "TransverseJets", "TransverseRows", "TransverseTable", "WeylFractions", "WeylPowerBasis", "WeylWitness", "Fidelity", "RationalBaseChange", "LndProduct", "TensorExtension"]
 
 [[lean_lib]]
 name = "IndexFour"
 srcDir = "index-four"
-roots = ["GradedLeading", "ChartStencil", "FibrePolynomial", "StencilProduct", "PhysicalSymbol", "FieldEvaluation", "PhysicalFieldSymbol", "DivisionSpan", "SymbolComponents", "NamedSymbols", "ImageSymbol", "FractionFieldSymbol", "PhysicalImage", "PhysicalTransverseRows", "LongitudinalRows", "LongitudinalSpan", "GeneratorRecovery", "TableCriterion", "UpperBounds", "PhysicalIndex"]
+roots = ["GradedLeading", "ChartStencil", "FibrePolynomial", "StencilProduct", "PhysicalSymbol", "FieldEvaluation", "PhysicalFieldSymbol", "DivisionSpan", "SymbolComponents", "NamedSymbols", "ImageSymbol", "FractionFieldSymbol", "PhysicalImage", "PhysicalTransverseRows", "LongitudinalRows", "LongitudinalSpan", "GeneratorRecovery", "TableCriterion", "UpperBounds", "PhysicalIndex", "IterateIndex", "FidelityFractions", "IterateIndexApply"]

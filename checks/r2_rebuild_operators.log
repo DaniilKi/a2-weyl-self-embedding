@@ -1,0 +1,24 @@
+params: field Q(x,q); b, I as in the paper; objects built: 0.30587172508239746 s
+ok   H polynomial
+ok   K0 polynomial
+ok   [H,y] = a (a=r^3), computed as operators
+ok   S polynomial
+ok   T polynomial
+orders (d_x,d_q total): S 4 T 6 A 4 B 6
+ok   [A,B] = 5184 r^3
+ok   [S,T] = 1
+ok   [r,S] = 0
+ok   [r,T] = 0
+ok   [Q-part] E commutes as stated: [E,H] = 6H (checks the integral term)
+ok   D polynomial
+order of D 10
+ok   [D,r] = 1
+ok   [D,S] = 0
+ok   [D,T] = 0
+lcd of coefficients of S = 84934656 = primes {2: 20, 3: 4} rest 1
+lcd of coefficients of T = 4057816381784064 = primes {2: 36, 3: 10} rest 1
+lcd of coefficients of D = 430811548122492677652480 = primes {2: 54, 3: 14, 5: 1} rest 1
+lcd of coefficients of R = 1 = primes {} rest 1
+ok   all denominators of S, T, D have only the prime factors 2,3,5 (Phi defined over Z[1/30])
+time 212 s
+PASS
