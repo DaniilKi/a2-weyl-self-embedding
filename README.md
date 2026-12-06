@@ -1,5 +1,7 @@
 # A proper self-embedding of the second Weyl algebra
 
+[Cubic position covers, ordinary-target addendum](notes/cubic-position-covers/07-ordinary-target-addendum.pdf).
+
 **Daniil Kiselev · Research preprint**
 
 [Read the five-page paper (PDF)](papers/01-A2-self-embedding.pdf) · [Companion hand proof](sources/01-A2-self-embedding.md) · [Lean theorem and audit](lean/Audit.lean) · [Exact operator checker](support/01/check_operators.py)
