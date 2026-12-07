@@ -1,5 +1,7 @@
 # A proper self-embedding of the second Weyl algebra
 
+Archived on Zenodo: paper 01, [doi:10.5281/zenodo.24897505](https://doi.org/10.5281/zenodo.24897505).
+
 **Daniil Kiselev · Research preprint**
 
 [Read the twelve-page paper (PDF)](papers/01-A2-self-embedding.pdf) · [LaTeX source](sources/01-A2-self-embedding.tex) · [Model fidelity notes](FIDELITY.md) · [Lean theorem and audit](lean/Audit.lean) · [Lean index-four files](lean/index-four/PhysicalIndex.lean) · [Exact operator checker](support/01/check_operators.py) · [Exact checks](checks/)
