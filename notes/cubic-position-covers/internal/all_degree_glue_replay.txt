@@ -1,0 +1,5 @@
+p=11: unit bracket, two-way words, actual P^p and Q^p; centre N-degrees (4, 8).
+p=19: unit bracket, two-way words, actual P^p and Q^p; centre N-degrees (4, 8).
+p=23: unit bracket, two-way words, actual P^p and Q^p; centre N-degrees (4, 8).
+F has exact degree 8; F(A,B)=T^6; determinant 1; gradient has a unit combination.
+One-way recovery control: fixed normalized pair, proper involution field, interior critical T^12=1.
