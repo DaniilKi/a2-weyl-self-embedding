@@ -1,0 +1,20 @@
+KERNEL REPLAY RECEIPT — cubic chain (paper 07), 7 December 2026
+Written by the orchestrator from logs/kernel_replay_2026-12-07.log and logs/kernel_replay/status.tsv.
+
+kernel_replay: start 2026-12-07 11:28:53 UTC
+kernel_replay: binary leanchecker.exe sha256 f9e7fe9279dbd106af8258bc1b1d05be3a93fc44c65620847d3d4ad3b8951ccc
+kernel_replay: toolchain Lean (version 4.35.0-rc3, x86_64-w64-windows-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+kernel_replay: mode non-fresh (leanchecker --verbose <Module>, one module per process)
+kernel_replay: LEAN_PATH entries: build LeanSearchClient Qq aesop algebraicAnalysis batteries importGraph mathlib plausible proofwidgets 
+kernel_replay: 201 modules; sha256 of the olean list bd538352367fe4504a3f4c5f456b1b935e72f4c38f5a603274f4b2a44470f439
+kernel_replay: end 2026-12-07 16:48:37 UTC; this run 19174s; oleans unchanged during run: yes
+kernel_replay: modules PASS 201 of 201; failures this run 0
+RESULT: PASS
+
+status.tsv:  201 PASS  (distinct modules: 201)
+sum of per-module seconds: 18978
+sha256 logs/kernel_replay_2026-12-07.log: 9fa654017c906f56547bc186dd51c879c58f2d741c46e93ccc8c1d94069f63c0
+sha256 logs/kernel_replay/status.tsv: 8ad1fdbcc42ce17d450f1e3247a11bbd12dbf846c882f2284018e42c4ea52592
+
+Meaning: each of the 201 modules of ORDER.txt was replayed by leanchecker (non-fresh mode: the module's own constants re-checked by the kernel on top of its imports loaded from compiled files), one module per process; PASS = exit 0 and no output beyond the 'replaying' line. The compiled files did not change during the run.
+Not covered: Mathlib and algebraicAnalysis were loaded as built, not replayed; no --fresh replay; no second kernel (lean4lean, nanoda).
