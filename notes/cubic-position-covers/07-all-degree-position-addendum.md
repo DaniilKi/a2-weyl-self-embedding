@@ -3,7 +3,7 @@ title: "Position descent in every degree on the longitudinal chart"
 subtitle: Research manuscript for specialist review
 ---
 
-This supplement to Paper 07 establishes a hand theorem for globally regular longitudinal unit pairs. Any nonconstant rational position in their division field forces that field to equal the full generic fibre. The proof uses both components of the original surface. Its all-degree statement extends beyond the degree-three case, which alone has a machine-checked proof (see the status paragraph at the end).
+This supplement to Paper 07 establishes a hand theorem for globally regular longitudinal unit pairs. Any nonconstant rational position in their division field forces that field to equal the full generic fibre, and then component balance excludes it, so E∩K(t)=K. The proof uses both components of the original surface. Its all-degree statement extends beyond the degree-three case, which alone has a machine-checked proof (see the status paragraph at the end).
 
 # The position-cover theorem
 
