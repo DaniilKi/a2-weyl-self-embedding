@@ -1,0 +1,244 @@
+# Cubic chain: from-source build receipt (audit of 7 December 2026, no Lean run by the audit)
+
+## Audit (audit_build.py)
+
+PASS 1 ORDER.txt has 201 distinct modules equal to src/*.lean: 201 lines, 201 distinct, 201 src files
+PASS 2 every in-chain import precedes its importer in ORDER.txt: 327 in-chain import edges
+PASS 3 src files match SOURCES.tsv (sha256 prefix and size): 201 rows
+PASS 4 no sorry/admit/native_decide/axiom token in src
+PASS 5 one olean per module, nothing else in build/: 201 files
+PASS 6 each olean newer than its source and than its chain imports' oleans: oldest olean 2026-12-07 04:30:48 UTC, newest 2026-12-07 11:12:57 UTC
+PASS 7 per-module logs present, no error diagnostic, written right after the olean: 201 logs, 72 with warnings only
+PASS 8 run logs: one exit=0 line per module across the two runs, resumed run ends BUILD_OK: first run 35 exit=0 then [('CubicDescentBounds', '-1073741502', '0')]; resumed run 166 exit=0, last line 'BUILD_OK'; first-run oleans older than resumed-run oleans: True
+PASS 9 entry-file audit: twelve declarations, each [propext, Classical.choice, Quot.sound], final theorem included: 12 declarations
+
+First run:   35 modules, DescentClearPhysicalRows .. CubicScaledOre, oleans 2026-12-07 04:30:48 UTC .. 2026-12-07 04:56:57 UTC
+Resumed run: 166 modules, CubicDescentBounds .. DescentOriginalCubicAudit, oleans 2026-12-07 09:00:39 UTC .. 2026-12-07 11:12:57 UTC
+Resumed run: olean span 7938 s against 7963 s of logged compile time; largest idle gap between consecutive modules 1 s (one continuous run)
+Not shown: the lean binary and LEAN_PATH of the runs (not logged; build.ps1 default is Lean 4.35.0-rc3), any kernel replay (leanchecker / lean4lean / Nanoda), the state of the compiled Mathlib and algebraicAnalysis oleans.
+RESULT: PASS
+
+## Per module, in ORDER.txt order: run, exit code, compile time, sha256 prefix of the source
+
+DescentClearPhysicalRows	first	exit=0	19s	d5235a901e1e2de8
+GoodPrime	first	exit=0	35s	2a062da4224c8240
+CubicOreProduct	first	exit=0	20s	a1128e6dabe59c6f
+SpreadRows	first	exit=0	34s	41c99c672e869c50
+FiniteModel	first	exit=0	31s	09c384f5f465736f
+WeylSpecialization	first	exit=0	32s	9175ae0ae1dcff28
+DividedBracket	first	exit=0	34s	ea739688c1cd8011
+PoissonWords	first	exit=0	37s	e3c4a7f588491b14
+RegularWitness	first	exit=0	34s	9750dc97a6fea860
+CubicOreFractions	first	exit=0	210s	b717842d7fcb687d
+CubicResiduePair	first	exit=0	24s	b12e8f4bd0e73ff7
+AffineWitness	first	exit=0	59s	b5c0f4be09a163ab
+AffineModel	first	exit=0	65s	bd6514adfa334b76
+SamePairWords	first	exit=0	69s	e994bd6f96499aee
+SquareReduction	first	exit=0	31s	49370fc0a4faa3c6
+SamePairModel	first	exit=0	60s	e1dc855005c29b01
+CubicBranchPolynomial	first	exit=0	20s	501ac9051cda80fd
+CubicBranchDegree	first	exit=0	30s	fb4a14388750d18e
+CubicProjectiveBranch	first	exit=0	30s	15caa86807cfc7f5
+CubicPolynomialForm	first	exit=0	29s	9de9efd6fd785901
+CubicTripleCentre	first	exit=0	31s	4b2312df78165533
+DescentTripleTarget	first	exit=0	30s	600bc9c1f6734d7b
+DescentTriplePencil	first	exit=0	31s	9d441d5748988c91
+CubicCoprimeComponents	first	exit=0	18s	484c46f163ccb24d
+CubicChartReduction	first	exit=0	25s	47af9e3b235f6fe7
+CubicFractionObstruction	first	exit=0	25s	b04054235aa18b63
+CubicDivisionBalance	first	exit=0	61s	18c1db59d5c3390f
+CubicAmbientChart	first	exit=0	63s	2cbdc0217ae243dc
+CubicGenericDerivative	first	exit=0	64s	58a48c908b91d5c0
+CubicTransverseChart	first	exit=0	67s	d1b811920267b7df
+CubicRegularPositions	first	exit=0	60s	d32ea082f77a103c
+CubicChartGerm	first	exit=0	59s	52780003800cb065
+CubicGermDerivative	first	exit=0	62s	c8919c82bce746ef
+CubicFaithfulGerm	first	exit=0	62s	474242e07a21814f
+CubicScaledOre	first	exit=0	29s	ff4a396bcc99dc3e
+CubicDescentBounds	resumed	exit=0	21s	ec31b89d1df94e22
+CubicAffineSymbol	resumed	exit=0	23s	9c721fe73cc7a457
+CubicIrregularNormalization	resumed	exit=0	28s	892e041533d11362
+CubicIrregularTwist	resumed	exit=0	23s	c88fbf22b6d03a3d
+CubicLocalDivision	resumed	exit=0	251s	681844dd7e7020fd
+CubicLocalOperator	resumed	exit=0	60s	4b9e398568a14a11
+CubicLocalRotation	resumed	exit=0	62s	4b264580e347ba30
+CubicPrincipalCoefficient	resumed	exit=0	16s	587a49d115a2ddf2
+CubicPrincipalPullback	resumed	exit=0	59s	73b99b51d3b46958
+CubicRationalScalarGerm	resumed	exit=0	56s	c7582a7ecddc5c88
+CubicPencilField	resumed	exit=0	55s	2339f9f06ab15fdb
+CubicOreDescent	resumed	exit=0	59s	a4132c564926284d
+CubicRepresentedDescent	resumed	exit=0	59s	55b83309feabcafb
+CubicTwistedIntersection	resumed	exit=0	53s	4d313825cd1afdf3
+CubicPositionLine	resumed	exit=0	56s	baa28c9d28264593
+CubicTransverseCentralizer	resumed	exit=0	62s	be28aaf7dd98507a
+CubicLongitudinalDescent	resumed	exit=0	54s	80ca3dcba6424862
+CubicRegularNormal	resumed	exit=0	56s	b2eeac88b854534f
+CubicRamifiedCoordinate	resumed	exit=0	18s	bba764afac9253df
+CubicOperatorCoordinate	resumed	exit=0	57s	7a02065df5f5741f
+CubicGlobalGerm	resumed	exit=0	53s	cb25cb5107b4daa6
+CubicSourceGerm	resumed	exit=0	54s	dadfc79bc9f9fcf9
+CubicGermMomentum	resumed	exit=0	51s	22f190ca7ffbb1c1
+CubicRationalGerm	resumed	exit=0	21s	6419afba99dc7675
+CubicTargetJacobian	resumed	exit=0	56s	0ba81809f45a639b
+CubicNormalizedGerm	resumed	exit=0	56s	f8c02cdd5f9e208b
+CubicPolarNormalization	resumed	exit=0	24s	49a961cc95f05bd2
+CubicMeromorphicGerm	resumed	exit=0	65s	382267e36188221a
+CubicTwistDichotomy	resumed	exit=0	55s	a1c78a6abeaffd14
+CubicGermHomExt	resumed	exit=0	19s	219ac123e4a18bae
+CubicSourceExtension	resumed	exit=0	54s	59726eda0b55b19b
+CubicRationalOperatorGerm	resumed	exit=0	55s	c5a381f619c775ed
+CubicGermOrder	resumed	exit=0	16s	be0834f92a4840ab
+CubicGermFaithfulness	resumed	exit=0	60s	a301caed5cdee0f2
+CubicFiniteIrregularCost	resumed	exit=0	56s	5f8f5a7a5f1dc12c
+CubicPolynomialCost	resumed	exit=0	59s	e08e367d24d193b3
+CubicGlobalIrregularCost	resumed	exit=0	55s	27a9f95298143aa0
+CubicGlobalTwistAlternative	resumed	exit=0	54s	f37d7b528ca4e860
+CubicRegularGauge	resumed	exit=0	56s	bbbc92b46123e22d
+CubicRegularMomentumGauge	resumed	exit=0	58s	852f1ecaac0a0700
+CubicFixedRowCost	resumed	exit=0	57s	72a653cbd4e73632
+CubicRegularLeading	resumed	exit=0	59s	412a7f2cdae320d8
+CubicTranslatedJacobian	resumed	exit=0	55s	7f36565debb15d61
+CubicPointRegularity	resumed	exit=0	56s	1c89fda40640a0a8
+CubicLineSpecialization	resumed	exit=0	58s	5d8a38e2f850fe8d
+CubicTargetFunction	resumed	exit=0	60s	06465b94be3bb975
+CubicFinitePreimage	resumed	exit=0	56s	cef4f5195a147de4
+CubicReciprocalMomentum	resumed	exit=0	55s	2a10c0a1b9c2419d
+CubicReciprocalRow	resumed	exit=0	58s	4d68d3cf0d535ee3
+CubicRotationTrace	resumed	exit=0	23s	ecd9eaf8854b2074
+FormalOperatorRows	resumed	exit=0	21s	a542eab5844d215f
+MonomialRows	resumed	exit=0	21s	12e452ba185a8d48
+CubicMonomialTrace	resumed	exit=0	23s	4e8304a3e89e7092
+CubicFormalTrace	resumed	exit=0	24s	0ffc1ef2f6f1ed3e
+CubicRotationInvariance	resumed	exit=0	21s	38a10270916f6593
+CubicRegularFunctionAction	resumed	exit=0	54s	9ee5b60ba3779a3a
+CubicOrdinaryRotation	resumed	exit=0	58s	5a2b193874fd38cf
+CubicFixedRegularRows	resumed	exit=0	61s	f5684c1726906194
+CubicRegularGlobalGauge	resumed	exit=0	62s	204e50ad9a27a384
+CubicRamifiedPairCost	resumed	exit=0	61s	e7e38eca3c2f4abe
+CubicReciprocalCost	resumed	exit=0	56s	6c4a248374e9d1d2
+CubicPositionCharts	resumed	exit=0	58s	85576a070db24e7b
+CubicGeometricScale	resumed	exit=0	58s	f22413b026e5f18f
+CubicFiniteMultiplicity	resumed	exit=0	25s	ab98b156835a22bd
+CubicInfinityMultiplicity	resumed	exit=0	26s	34aa65767ca5d6af
+CubicTargetInfinity	resumed	exit=0	62s	453e76d3fff9c5f7
+CubicInfinitePreimage	resumed	exit=0	61s	a79479e29a2b8ae7
+CubicInteriorCost	resumed	exit=0	60s	652fe778ee84034f
+CubicTargetNumerator	resumed	exit=0	57s	5431e659ffd2727f
+CubicTensorBudget	resumed	exit=0	24s	ef1b26eb4cfd33e1
+CubicIntrinsicCost	resumed	exit=0	58s	242d761e936b3d5b
+CubicGlobalPrincipalBudget	resumed	exit=0	60s	539edf106c48f92e
+CubicPositiveRow	resumed	exit=0	57s	c4c16db035eecfee
+CubicDistinctFibres	resumed	exit=0	57s	6080bdc8dd7aedf9
+DescentOriginalCube	resumed	exit=0	55s	de2c0a712654162d
+CubicComponentBalance	resumed	exit=0	19s	79e2c46d23918d4b
+CubicComponentOrders	resumed	exit=0	23s	a41fbb7dde48b09a
+CubicNormalizedFraction	resumed	exit=0	60s	3c6adf0b950c10e4
+CubicScalarFractionBalance	resumed	exit=0	53s	1172c1e6e693f4ad
+CubicGenericLineOrders	resumed	exit=0	22s	5e2360591e0a5735
+CubicMarkedCoordinate	resumed	exit=0	22s	23ebcf509577dab3
+CubicMarkedFibres	resumed	exit=0	24s	e12594671d565f22
+CubicRegularLineBalance	resumed	exit=0	61s	76624958436502b2
+CubicProjectiveValues	resumed	exit=0	60s	5b2245be4cac3f9a
+CubicCyclicMark	resumed	exit=0	55s	e182c24da6700f8f
+CubicBranchProfile	resumed	exit=0	54s	7037906b4d54037f
+CubicSourceInfinity	resumed	exit=0	56s	a6cb8a3517d20f75
+CubicMissingFibre	resumed	exit=0	23s	dfacbe058f04d0a0
+CubicFactoredPullback	resumed	exit=0	26s	a33564ddb1f04008
+CubicFibreOrders	resumed	exit=0	55s	ce0e163845d3fb9c
+CubicBranchValues	resumed	exit=0	56s	ecb96f505b4b7559
+CubicEmbeddedBranches	resumed	exit=0	55s	122d438887e417d1
+CubicCoveredEndpoints	resumed	exit=0	53s	a4263647593deaf2
+CubicCoveredTriples	resumed	exit=0	58s	d37089592f4b1a31
+CubicRamifiedValueCount	resumed	exit=0	55s	2ce53d53f5e1c581
+CubicInteriorCount	resumed	exit=0	56s	4b29059803abc29e
+CubicCoveredMarks	resumed	exit=0	58s	c536838ec3b26dfa
+CubicBothTripleFibres	resumed	exit=0	55s	9eaad192edea5c23
+CubicBothOmitted	resumed	exit=0	54s	a3ae110277d32134
+DescentCyclicBatch	resumed	exit=0	63s	c6ad851733c00df2
+DescentGeometricProfiles	resumed	exit=0	51s	38f7d5fdd3dc0f94
+DescentPhysicalPrimitive	resumed	exit=0	52s	d051b88485d4a110
+DescentAdditionalBatch	resumed	exit=0	59s	e850f16211afcdab
+DescentSplitBatch	resumed	exit=0	54s	4a02c7c0fb3b666a
+DescentSplitOrders	resumed	exit=0	50s	9210005d383a097c
+DescentSplitPhysicalBatch	resumed	exit=0	56s	0f9e4b12a7b9f7bd
+DescentChartsBatch	resumed	exit=0	61s	b0b8298b440cf2d1
+DescentOperatorsBatch	resumed	exit=0	58s	e5f213fe78a61f30
+DescentRationalAction	resumed	exit=0	52s	b5d8e9f16ebc0ab9
+DescentTwoChartTrace	resumed	exit=0	25s	c28d2ac60a5083f3
+DescentProjectiveShift	resumed	exit=0	26s	0297fe3819fe7079
+DescentProjectiveShiftAudit	resumed	exit=0	25s	3848e3a51c051700
+DescentProjectiveNormal	resumed	exit=0	23s	3901e8564a5a8c13
+DescentProjectiveNormalAudit	resumed	exit=0	24s	38d581efd762f149
+DescentProjectiveOre	resumed	exit=0	24s	a1f9c186faa35099
+DescentProjectiveOreAudit	resumed	exit=0	24s	3c3bfd873866d7ee
+DescentOverlapBatch	resumed	exit=0	56s	42a1a3c7989015ea
+DescentCoveredOriginal	resumed	exit=0	50s	29595e7e6177d63f
+CubicOddPreimage	resumed	exit=0	47s	872884a70f5a2ab2
+CubicCoveredException	resumed	exit=0	47s	65441d193e45654d
+DescentPhysicalOreBatch	resumed	exit=0	53s	a0e201f10304b9b5
+DescentCoveredPhysicalBatch	resumed	exit=0	53s	89a731c0e33373ea
+DescentRemainingPlacementsBatch	resumed	exit=0	50s	aa735b43cdb18ab8
+NoncyclicChebyshevTarget	resumed	exit=0	26s	b1330e0c8c64d016
+DescentOneExceptionBatch	resumed	exit=0	52s	4feb8bb99d5ee75d
+DescentOriginalInverseFractions	resumed	exit=0	49s	1bf88ce27099b62c
+DescentShiftedSourceAction	resumed	exit=0	53s	8c33a6649118e1c4
+DescentRegularMate	resumed	exit=0	47s	7e87d214c0421f7c
+DescentAffineReductionBatch	resumed	exit=0	49s	d71d26fa465f18d2
+DescentAffineWordFractions	resumed	exit=0	50s	165a4b13008bd6cf
+DescentAffineDivisionEquality	resumed	exit=0	47s	2b0d12beb1c64675
+DescentFixedAffineFractions	resumed	exit=0	47s	6378fee3ca99705f
+DescentCubicBirationalModel	resumed	exit=0	47s	298e088ed7e43643
+PhysicalPairModel	resumed	exit=0	50s	a2a36c58d6cbdcac
+CentreSupport	resumed	exit=0	31s	281bfbb0729853ea
+SamePairPrime	resumed	exit=0	48s	aa3e1e2bfe616579
+DescentRamifiedRowScalars	resumed	exit=0	49s	c312c54dce9f017b
+DescentRamifiedOrdinaryAction	resumed	exit=0	49s	8a86027eadff6f03
+DescentRamifiedRowTransfer	resumed	exit=0	49s	6b37e99b1ae8b90c
+DescentBirationalBoundaryBatch	resumed	exit=0	51s	34c8b61f67c7a5b2
+DescentStandardWeylImage	resumed	exit=0	47s	beed4620778c346c
+DescentStandardBirationalReduction	resumed	exit=0	47s	c2eb174d9f7a0139
+DescentCubicBoundaryAudit	resumed	exit=0	48s	214de552af3d6a57
+DescentStandardEndpointAudit	resumed	exit=0	47s	97c5d2901e40b987
+DescentMarkedPrimeInput	resumed	exit=0	49s	9a0dea165d383acd
+DescentFiniteSourceRowsBatch	resumed	exit=0	55s	a51111a94e5eec88
+FlatCentre	resumed	exit=0	25s	6a2c5672c7876952
+RamifiedPrime	resumed	exit=0	26s	5f7b272dc6fd5d50
+DescentPhysicalCertificateBatch	resumed	exit=0	57s	7f854a1bae9ea66d
+DescentMarkedPrimeHandoff	resumed	exit=0	47s	ee51a3a406a13c3d
+StandardPrimeCentre	resumed	exit=0	50s	37367144fd3962bc
+SamePairFrobenius	resumed	exit=0	57s	887821d9c9e8779b
+PlaneCentre	resumed	exit=0	25s	929b84e109b39639
+OnePrimeDescent	resumed	exit=0	26s	a7c7a61e5b968792
+PrimeRows	resumed	exit=0	24s	89322ce7c562a153
+WeylCentreWitness	resumed	exit=0	48s	f93adc78689a0b2e
+PhysicalPrime	resumed	exit=0	48s	68adf2aae2fb785d
+WeylSlices	resumed	exit=0	24s	c6bdd8185e726c23
+SamePairCentreImage	resumed	exit=0	52s	66ef90934bf5f1ac
+SamePairPullback	resumed	exit=0	49s	88ce81da297f9b2b
+RationalOreAtPrime	resumed	exit=0	49s	bb5feb0cdb290a5d
+RamifiedSubstitution	resumed	exit=0	49s	18db57f4cd2964e5
+PolynomialRowObstruction	resumed	exit=0	48s	c15bba6ebb77581d
+DoubleSubstitutionFormula	resumed	exit=0	48s	c5c0f90e3382cecd
+DescentOriginalCubicExclusion	resumed	exit=0	59s	f113f1bd273efc2f
+DescentOriginalCubicAudit	resumed	exit=0	47s	0f53433b45dbebb6
+
+## logs/DescentOriginalCubicAudit.txt (#print axioms output of the entry file)
+
+'BirationalBridge.physical_pair_spreads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirationalBridge.same_pair_good_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirationalBridge.GoodPairPrime.centre_automorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirationalBridge.GoodPairPrime.no_polynomial_rows_at_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BirationalBridge.ramifiedSubstitution_double_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDescentAssembly.geometric_marked_physical_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDescentAssembly.PhysicalDouble.polynomial_certificate_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicDescentAssembly.marked_pair_polynomial_source_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDescentAssembly.PhysicalDouble.marked_polynomial_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicDescentAssembly.PhysicalDouble.common_prime_excludes_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicDescentAssembly.original_cubic_no_regeneration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicDescentAssembly.rational_cubic_twisted_field_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
