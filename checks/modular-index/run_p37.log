@@ -1,0 +1,5 @@
+RESULT: PASS fibre forms of S,T computed; action checks and [S,T]=1 hold over Q
+RESULT: PASS fibre centre map computed exactly mod 37 (centrality + consistent interpolation)
+RESULT: PASS degree of the fibre centre map mod 37 is exactly 4 (relation of Y-degree 4, irreducible, u in L(Y))
+RESULT: PASS direct A_2-module checks (relations, R^p, S^p, T^p vs fibre polynomials, D^p - Pi_r, 4-point fibre)
+ALL PASS

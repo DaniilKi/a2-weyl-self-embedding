@@ -18,6 +18,10 @@ Four polynomial differential operators define an injective, nonsurjective endomo
 
 Review so far is internal (AI research agents, OpenAI Codex and Anthropic Claude, directed by the author): Proposition 2 was rebuilt by a second agent, by a fresh referee agent and by a third agent; Proposition 4 by a fresh referee agent and by a third agent; Proposition 5 was found by the third agent and read by one further agent, and has not been checked by anyone else. No outside specialist has reviewed the paper or the Lean files. Independent specialist review is welcome, especially of the transfer from the commutative quartic to the division ring and of the match between the Lean model and the paper.
 
+## Added after the archived version: the index modulo p
+
+The paper leaves open whether the reduction Φ_p is injective and what its index is. An exact computation added on 10 December 2026 decides this at p = 29, 31 and 37: Φ_p is injective, and the division ring of A_2(F_p) has dimension 4 over that of the image, the same number as in characteristic zero. See [`checks/modular-index/`](checks/modular-index/README.md) (`bash checks/modular-index/run_all.sh 31`, about 2 minutes, needs `numpy` and `sympy`). It was rebuilt by a second AI agent with its own code and has not been read by an outside specialist. Other primes were not run. The Zenodo record and the PDF are unchanged.
+
 ## Reproduce
 
 From the repository root, run the coefficient checks with Python 3 (the first uses the standard library only; the other two need `sympy`).
